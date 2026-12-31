@@ -1,0 +1,28 @@
+[package]
+license = "MIT"
+name = "estudio-gpui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+gpui-component = "1.2.0"
+tokio = { version = "1", features = ["rt", "macros", "rt-multi-thread"] }
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+axum = "0.8"
+sha2 = "0.10"
+single-instance = "0.1"
+winapi = { version = "0.3", features = ["jobapi2", "tlhelp32", "winuser", "processthreadsapi", "synchapi", "winerror", "winbase", "winnt"] }
+portable-pty = "0.9"
+vt100 = "0.16"
+
+[profile.release]
+opt-level = "z"
+strip = true
+lto = true
+panic = "abort"
+codegen-units = 1

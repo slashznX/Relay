@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+  --menta: #88ebcc;
+  --borda: #2c4348;
+  --suave: #adbec4;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #eef8f8;
+  background: #0b1417;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0 auto;
+  max-width: 620px;
+  padding: env(safe-area-inset-top) clamp(16px, 5vw, 32px) calc(32px + env(safe-area-inset-bottom));
+}
+header, .linha { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+header { min-height: 70px; border-bottom: 1px solid var(--borda); font-size: .95rem }
+header strong { margin-right: auto }
+svg {
+  width: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--menta);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.marca { width: 28px; stroke-width: 3 }
+.ilustracao {
+  display: block;
+  width: min(82%, 292px);
+  margin: 0 auto 26px;
+  background: radial-gradient(ellipse, #163734, transparent 68%);
+}
+.aneis { stroke: #305551; stroke-width: 1 }
+.ponto { fill: var(--menta); stroke: #225b50; stroke-width: 4 }
+.led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 1px 2px;
+  border-radius: 50%;
+  background: var(--menta);
+  box-shadow: 0 0 0 4px #1c3e36;
+}
+section { padding-top: clamp(24px, 5vh, 54px) }
+#pareamento { max-width: 410px; margin: auto }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(1.7rem, 7vw, 2.25rem); line-height: 1.14; letter-spacing: -.04em }
+h2 { font-size: 1rem }
+p { color: var(--suave); margin-top: 12px; overflow-wrap: anywhere }
+.etiqueta { color: var(--menta); font-size: .72rem; letter-spacing: .16em; font-weight: 700; margin: 0 0 12px }
+form { display: grid; gap: 10px; margin-top: 26px }
+label { font-size: .92rem; font-weight: 600 }
+button, input, textarea { font: inherit; border-radius: 13px; color: inherit; min-height: 44px }
+button { border: 0; cursor: pointer; background: transparent; padding: 0; font-weight: 600 }
+button:active { filter: brightness(.85) }
+button:disabled { cursor: wait; opacity: .6 }
+input, textarea { width: 100%; background: #101f24; border: 1px solid var(--borda); padding: 13px 15px }
+textarea { resize: vertical }
+::placeholder { color: #91a7ad }
+:focus-visible { outline: 2px solid var(--menta); outline-offset: 3px }
+h1:focus { outline: none }
+.principal { background: var(--menta); color: #06251c; min-height: 51px }
+#sair, #limpar { font-size: .83rem; color: var(--menta) }
+.nota { font-size: .84rem }
+#aviso:empty { display: none }
+#atalhos { margin: 22px 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+#atalhos button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 11px;
+  padding: 15px;
+  background: #13242a;
+  border: 1px solid var(--borda);
+  font-size: .94rem;
+}
+#resultado { margin-top: 22px; border-top: 1px solid var(--borda); padding-top: 12px }
+#original { margin: 0; font-size: .88rem; white-space: pre-wrap }
+#resposta { border-left: 2px solid var(--menta); white-space: pre-wrap; padding-left: 14px; color: inherit }
+#resposta.erro, #aviso.erro { color: #ffb7a3; border-color: currentColor }
+@media (max-width: 365px) {
+  #atalhos button { flex-direction: column; padding: 12px 6px; gap: 5px }
+  header { font-size: .85rem }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio local</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+<body>
+<aside class="sidebar">
+<div class="brand"><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 17v7m8-14v21m8-27v32m8-26v21m8-14v7"/></g></svg>Estúdio</div>
+<nav id="nav"></nav>
+<footer><i></i> Núcleo local<br><span id="foot">Pronto</span></footer>
+</aside>
+<main>
+<header><div><small id="eyebrow"></small><h1 id="titulo"></h1></div>
+<div class="perfil" hidden><span data-ico="user"></span><select id="lista" aria-label="Perfil ativo"></select></div></header>
+<div class="workspace">
+<div class="content">
+<section id="bot" class="secao">
+<div class="painel">
+<div class="linha"><h2>Responder a menções</h2><strong id="estadoBot"></strong></div>
+<label>ID da pessoa marcada no Discord<input id="alvo" maxlength="20" inputmode="numeric" placeholder="ID da pessoa no Discord"></label>
+<p>O ID identifica a menção. O bot não lê o histórico dessa pessoa e não se passa por ela.</p>
+<ol>
+<li>Ative o modo abaixo. No canal, marque o bot e escreva <b>iniciar</b>.</li>
+<li>A pessoa indicada marca o bot e escreva <b>aceito</b>.</li>
+<li>Marque a pessoa e pergunte algo. Continue sem marcar por até 60 segundos após cada resposta. Se alguém entrar na conversa, marque de novo.</li>
+</ol>
+<p>A paródia usa o nome da pessoa por 30 minutos. Escreva <b>parar</b> para pausar a conversa ou marque o bot com <b>sair</b> para encerrar a sessão.</p>
+<div id="orientacao"></div>
+<div id="permissao" class="painel" style="margin-top:8px">
+<p><b>O que falta no Discord:</b></p>
+<ol>
+<li>Abra o aplicativo no portal do Discord.</li>
+<li>Em <b>Bot</b>, ative <b>Message Content Intent</b> e salve.</li>
+<li>Clique em <b>Ativar menções</b> abaixo para validar e salvar.</li>
+</ol>
+<button class="leve" id="portal">Abrir no Discord ↗</button>
+</div>
+<div class="acoes"><button id="desligar">Parar</button><button class="principal" id="ativar">Ativar menções</button></div>
+</div>
+<details class="painel" id="configBot"><summary>Conexão e credencial do bot</summary>
+<p id="credencial"></p>
+<div class="botoes"><button id="conectar">Iniciar bot salvo</button><button id="pararBot">Parar bot</button></div>
+<details><summary>Configurar ou remover o token</summary>
+<p>Pare o bot antes de alterar a credencial. O Estúdio valida o token com o Discord e salva uma cópia protegida pelo Windows.</p>
+<label>Token do bot<input id="tokenBot" type="password" autocomplete="off" maxlength="256" spellcheck="false"></label>
+<div class="botoes"><button id="guardarChave">Validar e salvar</button><button class="perigo" id="removerChave">Remover do PC</button></div>
+</details></details>
+</section>
+
+<section id="ler" class="secao">
+<div class="painel">
+<h2>Ler mensagens dela no Discord</h2>
+<p>O bot lê os canais de todos os servidores em que está e filtra só as mensagens da pessoa. Um botão só.</p>
+<label>Quantas por canal<input id="limiteHist" type="number" min="10" max="500" value="100"></label>
+<div class="acoes"><button id="lerHist" class="principal">Ler mensagens dela no Discord</button></div>
+<p id="progressoHist"></p>
+<p id="resumoHist"></p>
+<div id="listaHist"></div>
+<details><summary>Avançado: filtrar por canal</summary>
+<label>Canal (opcional)<input id="canalHist" maxlength="20" inputmode="numeric" placeholder="ID do canal"></label>
+</details>
+</div>
+</section>
+
+<section id="escrever" class="secao">
+<div class="painel">
+<h2>Escrever como a pessoa</h2>
+<p>Cole uma conversa inteira ou importe um histórico. Escolha quem escreveu e teste a resposta à direita.</p>
+<textarea id="cola" rows="5" maxlength="2000000" placeholder="Ana: vamos jogar?&#10;Leo: bora&#10;Ana: hoje à noite?"></textarea>
+<div class="acoes"><button id="importar">Abrir arquivo</button><button id="separar">Separar por pessoa</button></div>
+<p>Também aceita JSON, CSV ou TXT. Em texto simples, nomes iguais ficam juntos.</p>
+<div id="escolher" hidden><label>De quem usar a escrita?<select id="autores"></select></label><p id="amostra"></p>
+<button id="usar" class="principal">Usar na prévia</button> <button id="descartar">Descartar</button></div>
+<hr><label>Tom das respostas<select id="tom"></select></label>
+<p id="resumo"></p>
+<details><summary>Editar exemplos e assuntos</summary>
+<label>Exemplos autorizados<textarea id="exemplos" rows="5" maxlength="50000"></textarea></label>
+<button id="analisar">Conferir exemplos</button>
+<label>Assuntos favoritos<input id="gosta" maxlength="250"></label><label>Assuntos que evita<input id="evita" maxlength="250"></label></details>
+<div class="acoes"><button class="salvar principal">Salvar estilo</button></div>
+<details><summary>Gerenciar estilos salvos</summary><label>Nome<input id="nome" maxlength="32"></label>
+<div class="acoes"><button class="perigo" id="excluir">Excluir</button><button id="novo">Salvar uma cópia</button></div></details>
+</div>
+</section>
+
+<section id="voz" class="secao">
+<div class="capa">
+<canvas id="arte" aria-hidden="true"></canvas>
+<div class="sobre"><div class="marca"><b id="modoAtual"></b></div>
+<div class="player"><button id="play" aria-label="Ouvir prévia" data-ico="play"></button>
+<div id="trilha"><canvas id="onda"></canvas></div><time id="duracao">00:00</time></div></div>
+</div>
+<div class="frase"><input id="frase" aria-label="Texto da prévia" maxlength="400" value="Boa noite. Como foi o seu dia?"><button id="troca" title="Outra frase" aria-label="Outra frase" data-ico="shuffle"></button></div>
+<div class="linha"><h2>Ajustes de voz</h2><button class="leve" id="reset"><span data-ico="reset"></span>Restaurar</button></div>
+<div class="painel"><div class="campo"><label for="modo">Voz</label><select id="modo"><option>Base neural</option><option>Adaptada</option><option>Pessoal</option><option>Montagem</option></select></div>
+<div id="controles" class="grade"></div></div>
+<div class="acoes"><button id="padrao">Voz do Windows</button><button id="aplicar">Usar nas respostas</button><button class="salvar principal">Salvar perfil</button></div>
+</section>
+
+<section id="vozlocal" class="secao">
+<div class="painel">
+<h2>Voz local</h2>
+<p>Ações do computador dentro do Estúdio. Abra a assistente completa para controles avançados.</p>
+<div class="botoes"><button class="principal" id="abrirAssistente">Abrir assistente</button><button id="esperar">Segundo plano</button><button id="encerrar_espera">Encerrar espera</button></div>
+<hr>
+<div class="botoes"><button data-local="agenda">Tarefas</button><button data-local="listar notas">Notas</button><button data-local="pastas">Pastas</button><button data-local="sistema">Sistema</button><button data-local="atalhos">Atalhos</button><button data-local="conexoes">Conexões</button></div>
+<hr><h2>Volume</h2><div class="botoes"><button data-local="volume baixar">Diminuir</button><button data-local="volume aumentar">Aumentar</button><button data-local="volume alternar mudo">Alternar mudo</button></div>
+<details><summary>Escrever uma nota</summary><input id="tituloNota" placeholder="Título"><textarea id="nota" placeholder="Texto"></textarea><button data-local="nota">Revisar nota</button></details>
+<div id="resultado" role="status"></div><div id="confirmar" hidden><button data-local="cancelar">Cancelar</button> <button class="principal" data-local="confirmar">Confirmar</button></div>
+</div>
+</section>
+</div>
+<aside class="teste">
+<div class="linha"><h2>Teste aqui</h2><button class="leve" id="limpar">Limpar</button></div>
+<p id="desc"></p>
+<div id="historico" aria-live="polite"></div>
+<form id="enviar"><input id="msg" maxlength="400" placeholder="Escreva uma pergunta…" aria-label="Mensagem" required><button class="principal">Enviar</button></form>
+</aside>
+</div>
+</main>
+<input type="file" id="txt" accept=".txt,.json,.csv" hidden>
+<div id="aviso" role="status" hidden></div>
+</body></html>
